@@ -1,18 +1,25 @@
 /**
  * SignaturePad CSS
- * @version 1.0.0
+ * @version 2.0.0
  */
 
 /* Main container */
 .signature-pad {
   --sigpad-primary-color: #5D5CDE;
+  --sigpad-primary-hover: #4B4AC7;
   --sigpad-bg-color: #FFFFFF;
   --sigpad-text-color: #333333;
-  --sigpad-border-color: #E5E5E5;
+  --sigpad-text-muted: #9CA3AF;
+  --sigpad-border-color: #E5E7EB;
   --sigpad-button-bg: #F3F4F6;
   --sigpad-button-hover-bg: #E5E7EB;
   --sigpad-button-active-bg: #D1D5DB;
-  
+  --sigpad-canvas-bg: #FFFFFF;
+  --sigpad-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --sigpad-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --sigpad-toast-bg: #1F2937;
+  --sigpad-toast-text: #F9FAFB;
+
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--sigpad-text-color);
   max-width: 100%;
@@ -21,19 +28,27 @@
 
 /* Dark mode */
 .signature-pad.dark {
+  --sigpad-primary-color: #7B7AFF;
+  --sigpad-primary-hover: #6D6CF0;
   --sigpad-bg-color: #1F2937;
   --sigpad-text-color: #F3F4F6;
-  --sigpad-border-color: #4B5563;
+  --sigpad-text-muted: #6B7280;
+  --sigpad-border-color: #374151;
   --sigpad-button-bg: #374151;
   --sigpad-button-hover-bg: #4B5563;
   --sigpad-button-active-bg: #6B7280;
+  --sigpad-canvas-bg: #111827;
+  --sigpad-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --sigpad-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --sigpad-toast-bg: #F3F4F6;
+  --sigpad-toast-text: #1F2937;
 }
 
 /* Wrapper */
 .sigpad-wrapper {
   width: 100%;
   background-color: var(--sigpad-bg-color);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow: hidden;
 }
 
@@ -42,10 +57,17 @@
   position: relative;
   width: 100%;
   height: 200px;
-  background-color: #FFFFFF;
+  background-color: var(--sigpad-canvas-bg);
   border: 2px solid var(--sigpad-border-color);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow: hidden;
+  box-shadow: var(--sigpad-shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sigpad-canvas-container:hover {
+  border-color: var(--sigpad-primary-color);
+  box-shadow: var(--sigpad-shadow-lg);
 }
 
 /* Canvas element */
@@ -64,8 +86,37 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  color: #9CA3AF;
+  color: var(--sigpad-text-muted);
   font-size: 1rem;
+}
+
+.sigpad-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.6;
+}
+
+.sigpad-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.5;
+}
+
+.sigpad-empty-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sigpad-signature-line {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sigpad-text-muted), transparent);
+  margin-top: 0.25rem;
 }
 
 /* Controls container */
@@ -77,44 +128,152 @@
 }
 
 /* Buttons */
-.sigpad-controls button {
+.sigpad-btn {
   flex: 1;
   min-width: 80px;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sigpad-border-color);
+  border-radius: 0.5rem;
   background-color: var(--sigpad-button-bg);
   color: var(--sigpad-text-color);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.15s ease;
   text-align: center;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.sigpad-controls button:hover {
+.sigpad-btn svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.sigpad-btn:hover:not(:disabled) {
   background-color: var(--sigpad-button-hover-bg);
+  border-color: var(--sigpad-button-hover-bg);
+  box-shadow: var(--sigpad-shadow);
 }
 
-.sigpad-controls button:active {
+.sigpad-btn:hover:not(:disabled) svg {
+  opacity: 1;
+}
+
+.sigpad-btn:active:not(:disabled) {
   background-color: var(--sigpad-button-active-bg);
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-/* Special buttons */
+.sigpad-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Download button accent */
 .sigpad-btn-download {
   background-color: var(--sigpad-primary-color) !important;
+  border-color: var(--sigpad-primary-color) !important;
   color: white !important;
 }
 
-.sigpad-btn-download:hover {
+.sigpad-btn-download svg {
   opacity: 0.9;
+}
+
+.sigpad-btn-download:hover:not(:disabled) {
+  background-color: var(--sigpad-primary-hover) !important;
+  border-color: var(--sigpad-primary-hover) !important;
+}
+
+.sigpad-btn-download:disabled {
+  opacity: 0.4;
+}
+
+/* Toast container */
+.sigpad-toast-container {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Toast notifications */
+.sigpad-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--sigpad-toast-bg);
+  color: var(--sigpad-toast-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.sigpad-toast-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sigpad-toast-hide {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.95);
+}
+
+.sigpad-toast-success svg {
+  color: #34D399;
+}
+
+.sigpad-toast-error svg {
+  color: #F87171;
+}
+
+.sigpad-toast-info svg {
+  color: #60A5FA;
+}
+
+/* Disabled state */
+.sigpad-disabled .sigpad-canvas-container {
+  opacity: 0.6;
 }
 
 /* Responsive adjustments */
 @media (max-width: 640px) {
-  .sigpad-controls button {
-    padding: 0.5rem;
+  .sigpad-btn {
+    padding: 0.4rem 0.5rem;
     font-size: 0.75rem;
+    min-width: 60px;
+  }
+
+  .sigpad-btn span {
+    display: none;
+  }
+
+  .sigpad-btn svg {
+    opacity: 1;
+  }
+
+  .sigpad-signature-line {
+    width: 140px;
   }
 }
 

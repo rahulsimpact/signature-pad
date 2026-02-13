@@ -3,327 +3,700 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SignaturePad - Advanced Example</title>
+  <title>SignaturePad - Advanced Demo</title>
   <link rel="stylesheet" href="../src/signaturePad.css">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --accent: #5D5CDE;
+      --accent-hover: #4B4AC7;
+      --input-bg: #F9FAFB;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+      --radius: 0.75rem;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
-      padding: 20px;
-      background-color: #f9fafb;
+      padding: 1.5rem;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.3s, color 0.3s;
     }
-    
-    .container {
-      max-width: 800px;
+
+    body.dark {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --text: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --border: #334155;
+      --accent: #7B7AFF;
+      --accent-hover: #6D6CF0;
+      --input-bg: #0F172A;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .layout {
+      max-width: 960px;
       margin: 0 auto;
     }
-    
-    h1, h2 {
+
+    /* Header */
+    .header {
       text-align: center;
-      color: #111827;
-    }
-    
-    .signature-container {
       margin-bottom: 2rem;
     }
-    
-    .options-panel {
-      background-color: #fff;
-      border-radius: 0.5rem;
-      padding: 1rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      letter-spacing: -0.02em;
     }
-    
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin: 0;
     }
-    
-    .option-group {
-      margin-bottom: 1rem;
+
+    .header .badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      background: var(--accent);
+      color: white;
+      font-size: 0.625rem;
+      font-weight: 600;
+      border-radius: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      vertical-align: middle;
+      margin-left: 0.5rem;
     }
-    
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.3s, border-color 0.3s;
     }
-    
-    input, select {
-      width: 100%;
-      padding: 0.5rem;
-      border: 1px solid #d1d5db;
-      border-radius: 0.375rem;
-    }
-    
-    input[type="checkbox"] {
-      width: auto;
-      margin-right: 0.5rem;
-    }
-    
-    input[type="color"] {
-      height: 40px;
-      padding: 2px;
-    }
-    
-    .checkbox-label {
+
+    .card-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
     }
-    
-    button {
-      padding: 0.5rem 1rem;
-      background-color: #5D5CDE;
-      color: white;
-      border: none;
-      border-radius: 0.375rem;
-      cursor: pointer;
-      font-weight: 500;
+
+    .card-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin: 0;
     }
-    
-    button:hover {
-      opacity: 0.9;
+
+    /* Toolbar row */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
     }
-    
-    .preview-container {
-      margin-top: 2rem;
-      border: 1px solid #d1d5db;
+
+    .toolbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .toolbar-group label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    /* Color picker */
+    .color-picker-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .color-input {
+      width: 32px;
+      height: 32px;
+      padding: 2px;
+      border: 2px solid var(--border);
       border-radius: 0.5rem;
-      padding: 1rem;
-      background-color: white;
+      cursor: pointer;
+      background: transparent;
+      transition: border-color 0.15s;
     }
-    
-    .preview-image {
+
+    .color-input:hover {
+      border-color: var(--accent);
+    }
+
+    /* Color presets */
+    .color-presets {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .color-preset {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      padding: 0;
+      background: none;
+    }
+
+    .color-preset:hover {
+      transform: scale(1.15);
+    }
+
+    .color-preset.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    }
+
+    /* Pen size slider */
+    .size-slider-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .size-value {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Pen size preview dot */
+    .pen-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+    }
+
+    .pen-preview-dot {
+      border-radius: 50%;
+      background: var(--text);
+      transition: width 0.15s, height 0.15s;
+    }
+
+    /* Select */
+    .styled-select {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .styled-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Toggles */
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      background: var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
+    }
+
+    .toggle-switch.active {
+      background: var(--accent);
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(16px);
+    }
+
+    .toggle-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text);
+      user-select: none;
+    }
+
+    /* Custom text input */
+    .text-input {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-size: 0.8125rem;
+      outline: none;
+      width: 180px;
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .text-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    /* Signature container */
+    .signature-area {
+      margin-bottom: 1.25rem;
+    }
+
+    /* Preview section */
+    .preview-area {
+      text-align: center;
+    }
+
+    .preview-area img {
       max-width: 100%;
       height: auto;
-      display: block;
-      margin: 0 auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
     }
-    
-    .dark-mode-toggle {
+
+    .preview-empty {
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
       position: fixed;
       top: 1rem;
       right: 1rem;
-      padding: 0.5rem;
-      background-color: #111827;
-      color: white;
-      border: none;
-      border-radius: 50%;
       width: 40px;
       height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
       cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s;
+      z-index: 100;
+      padding: 0;
     }
-    
-    /* Dark mode */
-    body.dark {
-      background-color: #111827;
-      color: #f3f4f6;
+
+    .theme-toggle:hover {
+      box-shadow: var(--shadow-lg);
+      transform: scale(1.05);
     }
-    
-    body.dark h1, body.dark h2 {
-      color: #f3f4f6;
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
     }
-    
-    body.dark .options-panel {
-      background-color: #1f2937;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+    /* Keyboard shortcuts hint */
+    .shortcuts-hint {
+      text-align: center;
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
     }
-    
-    body.dark input, body.dark select {
-      background-color: #374151;
-      border-color: #4b5563;
-      color: #f3f4f6;
+
+    .kbd {
+      display: inline-block;
+      padding: 0.1rem 0.35rem;
+      font-family: monospace;
+      font-size: 0.625rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      box-shadow: 0 1px 0 var(--border);
     }
-    
-    body.dark .preview-container {
-      border-color: #4b5563;
-      background-color: #1f2937;
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
     }
-    
-    body.dark .dark-mode-toggle {
-      background-color: #f3f4f6;
-      color: #111827;
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+
+      .toolbar {
+        gap: 0.75rem;
+      }
+
+      .text-input {
+        width: 140px;
+      }
+
+      input[type="range"] {
+        width: 80px;
+      }
     }
   </style>
 </head>
 <body>
-  <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
-  
-  <div class="container">
-    <h1>SignaturePad - Advanced Example</h1>
-    
-    <!-- 1. Signature Pad (First) -->
-    <div id="signatureContainer" class="signature-container"></div>
-    
-    <!-- 2. Options Panel (Second) -->
-    <div class="options-panel">
-      <h2>Options</h2>
-      
-      <div class="options-grid">
-        <!-- Pen options -->
-        <div class="option-group">
-          <label for="penColor">Pen Color</label>
-          <input type="color" id="penColor" value="#5D5CDE">
+  <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+    </svg>
+  </button>
+
+  <div class="layout">
+    <div class="header">
+      <h1>SignaturePad<span class="badge">v2.0</span></h1>
+      <p>Smooth, velocity-aware signature capture with Bezier curves</p>
+    </div>
+
+    <!-- Pen Controls -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Pen Settings</h2>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label>Color</label>
+          <div class="color-picker-wrapper">
+            <input type="color" id="penColor" class="color-input" value="#5D5CDE">
+            <div class="color-presets" id="colorPresets">
+              <button class="color-preset active" data-color="#5D5CDE" style="background:#5D5CDE" title="Purple"></button>
+              <button class="color-preset" data-color="#000000" style="background:#000000" title="Black"></button>
+              <button class="color-preset" data-color="#1D4ED8" style="background:#1D4ED8" title="Blue"></button>
+              <button class="color-preset" data-color="#DC2626" style="background:#DC2626" title="Red"></button>
+              <button class="color-preset" data-color="#059669" style="background:#059669" title="Green"></button>
+              <button class="color-preset" data-color="#D97706" style="background:#D97706" title="Amber"></button>
+            </div>
+          </div>
         </div>
-        
-        <div class="option-group">
-          <label for="penSize">Pen Size</label>
-          <input type="range" id="penSize" min="1" max="20" value="2">
-          <span id="penSizeValue">2px</span>
+
+        <div class="toolbar-group">
+          <label>Size</label>
+          <div class="size-slider-wrapper">
+            <input type="range" id="penSize" min="1" max="12" value="2">
+            <div class="pen-preview">
+              <div class="pen-preview-dot" id="penPreviewDot"></div>
+            </div>
+            <span class="size-value" id="penSizeValue">2px</span>
+          </div>
         </div>
-        
-        <!-- Signature options -->
-        <div class="option-group">
-          <label for="backgroundColor">Background Color</label>
-          <input type="color" id="backgroundColor" value="#FFFFFF">
+
+        <div class="toolbar-group">
+          <label>Background</label>
+          <input type="color" id="backgroundColor" class="color-input" value="#FFFFFF">
         </div>
-        
-        <div class="option-group">
-          <label for="format">Export Format</label>
-          <select id="format">
+
+        <div class="toolbar-group">
+          <label>Export Format</label>
+          <select id="format" class="styled-select">
             <option value="png">PNG</option>
             <option value="jpeg">JPEG</option>
             <option value="svg">SVG</option>
           </select>
         </div>
-        
-        <!-- Text options -->
-        <div class="option-group">
-          <div class="checkbox-label">
-            <input type="checkbox" id="showDate">
-            <label for="showDate">Add Date & Time</label>
-          </div>
-        </div>
-        
-        <div class="option-group">
-          <div class="checkbox-label">
-            <input type="checkbox" id="showCustomText">
-            <label for="showCustomText">Add Custom Text</label>
-          </div>
-        </div>
-        
-        <div class="option-group" id="customTextGroup" style="display: none;">
-          <label for="customText">Custom Text</label>
-          <input type="text" id="customText" placeholder="Enter custom text">
-        </div>
-        
-        <div class="option-group">
-          <div class="checkbox-label">
-            <input type="checkbox" id="addBorder">
-            <label for="addBorder">Add Border</label>
-          </div>
-        </div>
-        
-        <div class="option-group">
-          <div class="checkbox-label">
-            <input type="checkbox" id="penCursor" checked>
-            <label for="penCursor">Show Pen Cursor</label>
-          </div>
-        </div>
       </div>
-      
-      <button id="applyOptions">Apply Options</button>
     </div>
-    
-    <!-- 3. Preview Container (Third) -->
-    <div id="previewContainer" class="preview-container" style="display: none;">
-      <h2>Signature Preview</h2>
-      <img id="previewImage" class="preview-image" alt="Signature Preview">
-      
-      <div style="margin-top: 1rem; text-align: center;">
-        <button id="downloadButton">Download Signature</button>
+
+    <!-- Signature Pad -->
+    <div class="signature-area">
+      <div id="signatureContainer"></div>
+      <div class="shortcuts-hint">
+        <kbd class="kbd">Ctrl+Z</kbd> Undo &nbsp;&middot;&nbsp;
+        <kbd class="kbd">Ctrl+Shift+Z</kbd> Redo
       </div>
+    </div>
+
+    <!-- Options toggles -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Export Options</h2>
+      </div>
+      <div class="toolbar">
+        <div class="toggle-group">
+          <div class="toggle-item">
+            <button class="toggle-switch" id="toggleDate"></button>
+            <span class="toggle-label">Date & Time</span>
+          </div>
+          <div class="toggle-item">
+            <button class="toggle-switch" id="toggleBorder"></button>
+            <span class="toggle-label">Border</span>
+          </div>
+          <div class="toggle-item">
+            <button class="toggle-switch active" id="toggleVelocity"></button>
+            <span class="toggle-label">Pressure Effect</span>
+          </div>
+          <div class="toggle-item">
+            <button class="toggle-switch active" id="toggleCursor"></button>
+            <span class="toggle-label">Pen Cursor</span>
+          </div>
+        </div>
+        <div class="toggle-item">
+          <button class="toggle-switch" id="toggleCustomText"></button>
+          <span class="toggle-label">Custom Text</span>
+          <input type="text" id="customText" class="text-input" placeholder="Enter text..." style="display:none">
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="card" id="previewCard" style="display:none">
+      <div class="card-header">
+        <h2 class="card-title">Preview</h2>
+      </div>
+      <div class="preview-area">
+        <img id="previewImage" alt="Signature Preview">
+      </div>
+    </div>
+
+    <div class="footer">
+      SignaturePad v2.0 &middot; Zero Dependencies &middot; MIT License
     </div>
   </div>
-  
+
   <script src="../src/signaturePad.js"></script>
   <script>
-    // Initialize the signature pad
+    // Initialize
     const signaturePad = new SignaturePad('#signatureContainer', {
       penColor: '#5D5CDE',
       penSize: 2,
       backgroundColor: '#FFFFFF',
-      height: 200,
-      showDate: false,
-      showCustomText: false,
-      customText: '',
-      addBorder: false,
-      format: 'png',
+      height: 220,
+      velocitySmoothing: true,
       penCursor: true
     });
-    
-    // Get form elements
+
+    // Elements
     const penColor = document.getElementById('penColor');
     const penSize = document.getElementById('penSize');
     const penSizeValue = document.getElementById('penSizeValue');
+    const penPreviewDot = document.getElementById('penPreviewDot');
     const backgroundColor = document.getElementById('backgroundColor');
     const format = document.getElementById('format');
-    const showDate = document.getElementById('showDate');
-    const showCustomText = document.getElementById('showCustomText');
     const customText = document.getElementById('customText');
-    const customTextGroup = document.getElementById('customTextGroup');
-    const addBorder = document.getElementById('addBorder');
-    const penCursor = document.getElementById('penCursor');
-    const applyOptions = document.getElementById('applyOptions');
-    const previewContainer = document.getElementById('previewContainer');
+    const previewCard = document.getElementById('previewCard');
     const previewImage = document.getElementById('previewImage');
-    const downloadButton = document.getElementById('downloadButton');
-    const darkModeToggle = document.getElementById('darkModeToggle');
-    
-    // Update pen size display
-    penSize.addEventListener('input', function() {
-      penSizeValue.textContent = `${this.value}px`;
-    });
-    
-    // Toggle custom text input
-    showCustomText.addEventListener('change', function() {
-      customTextGroup.style.display = this.checked ? 'block' : 'none';
-    });
-    
-    // Apply options
-    applyOptions.addEventListener('click', function() {
-      signaturePad.setOptions({
-        penColor: penColor.value,
-        penSize: parseInt(penSize.value),
-        backgroundColor: backgroundColor.value,
-        format: format.value,
-        showDate: showDate.checked,
-        showCustomText: showCustomText.checked,
-        customText: customText.value,
-        addBorder: addBorder.checked,
-        penCursor: penCursor.checked
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const colorPresets = document.getElementById('colorPresets');
+
+    // Helper: update preview dot
+    function updatePenPreview() {
+      const size = Math.max(2, parseInt(penSize.value));
+      penPreviewDot.style.width = size + 'px';
+      penPreviewDot.style.height = size + 'px';
+    }
+    updatePenPreview();
+
+    // Helper: update preview
+    function updatePreview() {
+      if (!signaturePad.isEmpty()) {
+        previewImage.src = signaturePad.toDataURL();
+        previewCard.style.display = 'block';
+      }
+    }
+
+    // Real-time pen color change
+    penColor.addEventListener('input', function() {
+      signaturePad.setOption('penColor', this.value);
+      // Update active preset
+      document.querySelectorAll('.color-preset').forEach(p => {
+        p.classList.toggle('active', p.dataset.color.toLowerCase() === this.value.toLowerCase());
       });
-      
-      // Generate preview if signature exists
-      if (!signaturePad.isEmpty()) {
-        previewImage.src = signaturePad.toDataURL();
-        previewContainer.style.display = 'block';
-      }
     });
-    
-    // Download button
-    downloadButton.addEventListener('click', function() {
-      signaturePad.download(`signature-${new Date().getTime()}`);
+
+    // Color presets
+    colorPresets.addEventListener('click', function(e) {
+      const preset = e.target.closest('.color-preset');
+      if (!preset) return;
+
+      const color = preset.dataset.color;
+      penColor.value = color;
+      signaturePad.setOption('penColor', color);
+
+      document.querySelectorAll('.color-preset').forEach(p => p.classList.remove('active'));
+      preset.classList.add('active');
     });
-    
-    // Show preview when signature is first drawn
+
+    // Real-time pen size
+    penSize.addEventListener('input', function() {
+      const val = parseInt(this.value);
+      penSizeValue.textContent = val + 'px';
+      signaturePad.setOption('penSize', val);
+      updatePenPreview();
+    });
+
+    // Background color
+    backgroundColor.addEventListener('input', function() {
+      signaturePad.setOption('backgroundColor', this.value);
+      updatePreview();
+    });
+
+    // Format
+    format.addEventListener('change', function() {
+      signaturePad.setOption('format', this.value);
+      updatePreview();
+    });
+
+    // Toggle helper
+    function setupToggle(id, optionName, onChange) {
+      const btn = document.getElementById(id);
+      btn.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const isActive = this.classList.contains('active');
+        if (onChange) {
+          onChange(isActive);
+        } else {
+          signaturePad.setOption(optionName, isActive);
+        }
+        updatePreview();
+      });
+    }
+
+    setupToggle('toggleDate', 'showDate');
+    setupToggle('toggleBorder', 'addBorder');
+    setupToggle('toggleVelocity', 'velocitySmoothing');
+    setupToggle('toggleCursor', 'penCursor');
+    setupToggle('toggleCustomText', null, function(isActive) {
+      signaturePad.setOption('showCustomText', isActive);
+      customText.style.display = isActive ? 'inline-block' : 'none';
+    });
+
+    // Custom text
+    customText.addEventListener('input', function() {
+      signaturePad.setOption('customText', this.value);
+      updatePreview();
+    });
+
+    // Draw event -> update preview
     document.getElementById('signatureContainer').addEventListener('sigpad:draw', function() {
-      if (!signaturePad.isEmpty()) {
-        previewImage.src = signaturePad.toDataURL();
-        previewContainer.style.display = 'block';
-      }
+      updatePreview();
     });
-    
-    // Dark mode toggle
-    darkModeToggle.addEventListener('click', function() {
-      document.body.classList.toggle('dark');
-      signaturePad.setOption('dark', document.body.classList.contains('dark'));
-      darkModeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+
+    // Clear event -> hide preview
+    document.getElementById('signatureContainer').addEventListener('sigpad:clear', function() {
+      previewCard.style.display = 'none';
+    });
+
+    // Theme toggle
+    const sunPath = 'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 5a7 7 0 100 14 7 7 0 000-14z';
+    const moonPath = 'M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z';
+
+    themeToggle.addEventListener('click', function() {
+      const isDark = document.body.classList.toggle('dark');
+      signaturePad.setOption('dark', isDark);
+      themeIcon.innerHTML = isDark
+        ? '<path d="' + sunPath + '"/>'
+        : '<path d="' + moonPath + '"/>';
     });
   </script>
 </body>
