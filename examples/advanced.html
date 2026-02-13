@@ -11,17 +11,17 @@
     }
 
     :root {
-      --bg: #F9FAFB;
+      --bg: #FAFAFA;
       --surface: #FFFFFF;
-      --text: #111827;
-      --text-secondary: #6B7280;
-      --border: #E5E7EB;
-      --accent: #5D5CDE;
-      --accent-hover: #4B4AC7;
-      --input-bg: #F9FAFB;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+      --text: #18181B;
+      --text-secondary: #71717A;
+      --border: #E4E4E7;
+      --accent: #6366F1;
+      --accent-hover: #4F46E5;
+      --input-bg: #FAFAFA;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
       --radius: 0.75rem;
     }
 
@@ -36,17 +36,17 @@
     }
 
     body.dark {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --text: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --border: #334155;
-      --accent: #7B7AFF;
-      --accent-hover: #6D6CF0;
-      --input-bg: #0F172A;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
-      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.2);
+      --bg: #09090B;
+      --surface: #18181B;
+      --text: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --border: #27272A;
+      --accent: #818CF8;
+      --accent-hover: #6366F1;
+      --input-bg: #09090B;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .layout {
@@ -468,11 +468,11 @@
         <div class="toolbar-group">
           <label>Color</label>
           <div class="color-picker-wrapper">
-            <input type="color" id="penColor" class="color-input" value="#5D5CDE">
+            <input type="color" id="penColor" class="color-input" value="#6366F1">
             <div class="color-presets" id="colorPresets">
-              <button class="color-preset active" data-color="#5D5CDE" style="background:#5D5CDE" title="Purple"></button>
-              <button class="color-preset" data-color="#000000" style="background:#000000" title="Black"></button>
-              <button class="color-preset" data-color="#1D4ED8" style="background:#1D4ED8" title="Blue"></button>
+              <button class="color-preset active" data-color="#6366F1" style="background:#6366F1" title="Indigo"></button>
+              <button class="color-preset" data-color="#18181B" style="background:#18181B" title="Black"></button>
+              <button class="color-preset" data-color="#2563EB" style="background:#2563EB" title="Blue"></button>
               <button class="color-preset" data-color="#DC2626" style="background:#DC2626" title="Red"></button>
               <button class="color-preset" data-color="#059669" style="background:#059669" title="Green"></button>
               <button class="color-preset" data-color="#D97706" style="background:#D97706" title="Amber"></button>
@@ -567,7 +567,7 @@
   <script>
     // Initialize
     const signaturePad = new SignaturePad('#signatureContainer', {
-      penColor: '#5D5CDE',
+      penColor: '#6366F1',
       penSize: 2,
       backgroundColor: '#FFFFFF',
       height: 220,

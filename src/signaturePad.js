@@ -584,7 +584,7 @@ class SignaturePad {
     tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
 
     if (this.options.addBorder) {
-      tempCtx.strokeStyle = this.options.dark ? '#9CA3AF' : '#000000';
+      tempCtx.strokeStyle = this.options.dark ? '#A1A1AA' : '#18181B';
       tempCtx.lineWidth = 2;
       tempCtx.strokeRect(
         padding / 2,
@@ -598,7 +598,7 @@ class SignaturePad {
 
     if (extraHeight > 0) {
       tempCtx.font = '14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      tempCtx.fillStyle = this.options.dark ? '#D1D5DB' : '#374151';
+      tempCtx.fillStyle = this.options.dark ? '#D4D4D8' : '#3F3F46';
 
       const textY = tempCanvas.height - 15;
 
